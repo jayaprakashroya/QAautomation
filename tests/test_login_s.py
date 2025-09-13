@@ -32,9 +32,14 @@ def test_search_add_to_cart(driver):
     search_bar.send_keys(Keys.RETURN)
     print("✅ Search submitted")
 
+    # Wait for search results to load
+    WebDriverWait(driver, 10).until(
+        EC.presence_of_element_located((By.CSS_SELECTOR, ".product-grid"))
+    )
+
     print("🖱️ Clicking first product in search results")
     product_link = WebDriverWait(driver, 20).until(
-        EC.element_to_be_clickable((By.CSS_SELECTOR, ".product-title a"))
+        EC.presence_of_element_located((By.CSS_SELECTOR, ".product-title a"))
     )
     product_link.click()
     print("✅ Product page opened")
